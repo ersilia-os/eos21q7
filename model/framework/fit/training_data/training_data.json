@@ -1,0 +1,43 @@
+{
+  "eos_id": "eos21q7",
+  "slug": "inter-dili",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "Includes the InterDILI authors' test set (452 DILIrank rows). After standardisation, 240 rows repeat an earlier SMILES and 14 structures carry both labels, so the model's cross-validation AUROC (0.86) is optimistic. SMILES are Ersilia's standardised ones.",
+  "licence_note": "Lee and Yoo merged five published drug-induced liver injury lists (NCTR, Greene, Xu, Liew and FDA DILIrank), published a CC BY 4.0 article and posted the merged table on GitHub, in a repository with no licence file.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "dili_rank",
+      "former_name": "dili_probability",
+      "status": "extracted",
+      "file": "data/dili_rank.csv",
+      "n_rows": 1850,
+      "n_positives": 952,
+      "label_type": "binary",
+      "label_rule": "1: drug-induced liver injury (DILI) positive; 0: DILI negative, as published by InterDILI. The authors kept only clear cases of each source list, for example Most-DILI-concern (1) and No-DILI-concern (0) in NCTR and DILIrank",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/eos21q7/blob/0d8b1a6b0b2aacdc9fcef0247d66927e79f6b630/model/framework/fit/data/full_dataset.csv",
+      "source_key": "columns st_smiles and toxicity",
+      "dataset_url": "https://github.com/bmil-jnu/InterDILI/blob/c4755bba94f9afe8be18764509b4b1532a6f4093/Data%20Collection/Total_dataset.csv",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.1186/s13321-023-00796-8",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "fit/src/01_fit_oof.py (on eosvc) trains the final model on all rows of full_dataset.csv; checkpoint metadata gives 1,850 compounds and 952 actives; the mean Morgan counts stored in the checkpoint's applicability domain equal those of this file (not those of the published SMILES or of the 1,398-row training split). Labels and row order match the authors' Total_dataset.csv.",
+      "note": "The authors trained on 1,398 compounds (NCTR, Greene, Xu, Liew) and tested on 452 from DILIrank; Ersilia's final model was trained on all 1,850. Ersilia standardised the SMILES (fit/notebooks/00_data_processing.ipynb): 106 rows differ in structure from the published ones, 42 by a removed salt or other fragment, the other 64 by another charge or tautomer form (same formula apart from hydrogens). The source column of each row is in the authors' file, in the same order. 215 DILIrank rows have the same standardised structure as a row of another source. Descriptors: CheMeleon (eos9o72), CLAMP (eos3l5f) and Morgan counts."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
